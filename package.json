@@ -1,0 +1,15 @@
+{
+  "name": "backend-Crud-Servicios",
+  "version": "1.0.0",
+  "description": "backend crud de los servicios de programacion",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index",
+    "dev": "node --watch index"
+  },
+  "keywords": ["middelewares", "models", "documentos", "endpoint"],
+  "author": "Angel Nader",
+  "license": "ISC",
+  "packageManager": "pnpm@11.5.2",
+  "type": "module"
+}
