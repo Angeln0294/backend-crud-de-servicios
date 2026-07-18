@@ -1,3 +1,4 @@
+import Servicio from "../models/servicio.js"
 export const prueba = (req, res)=>{
     const vehiculos =  ["🏎️", "🚕", "🚗"]
 
@@ -6,4 +7,15 @@ export const prueba = (req, res)=>{
     })
 }
 
-//"/servicios", serviciosRouter
+export const crearServicio = async (req, res)=>{
+    try{
+        //Luego agregamos la validacion
+        const servicioNuevo = new Servicio(req.body)
+        await servicioNuevo.save()
+        //ahora debo agregar de alta el servicio en la bd
+        return res.status(201).json({mensaje:"El servicio fue creado correctamente"})
+    }catch(error){
+        console.error(error)
+        return res.status(500).json({mensaje:"Ocurrio un error al intentar crear un servicio"})
+    }
+}

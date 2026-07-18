@@ -35,7 +35,7 @@ const servicioSchema = new Schema(
     categoria: {
       type: String,
       required: true,
-      enum: ["Desarrollo web", "Backend & API", "Consultoria"],
+      //enum: ["Desarrollo Web", "Backend & API", "Consultoria"],
     },
   },
   {
@@ -43,6 +43,6 @@ const servicioSchema = new Schema(
   },
 );
 
-const Servicio =  mongoose.model("servicio", "servicioSchema")
+const Servicio =  mongoose.model("servicio", servicioSchema)
 
 export default Servicio
