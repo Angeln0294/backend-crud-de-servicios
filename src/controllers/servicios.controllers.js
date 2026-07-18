@@ -19,3 +19,13 @@ export const crearServicio = async (req, res)=>{
         return res.status(500).json({mensaje:"Ocurrio un error al intentar crear un servicio"})
     }
 }
+
+export const listarServicio = async (req, res)=>{
+    try{
+       const servicios = await Servicio.find()
+       res.status(200).json(servicios)
+    }catch(error){
+        console.error(error)
+        return res.status(500).json({mensaje:"Ocurrio un error al intentar crear un servicio"})
+    }
+     }
