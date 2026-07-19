@@ -55,3 +55,17 @@ export const buscarServicioPorID = async (req, res)=>{
         return res.status(500).json({mensaje:"Ocurrio un error al intentar eliminar un servicio por id"})
     }
      }
+
+     export const editarServicioPorID = async (req, res)=>{
+    try{
+        console.log(req.params.id)
+       const servicioEditado = await Servicio.findByIdAndUpdate(req.params.id, req.body, {new:true})
+       if(!servicioEditado){
+        return res.status(404).json({mensaje:"No se encontro un servicio con el id enviado"})
+       }
+       res.status(200).json({mensaje:"El servicio se actualizo correctamente", servicioEditado})
+    }catch(error){
+        console.error(error)
+        return res.status(500).json({mensaje:"Ocurrio un error al intentar editar un servicio por id"})
+    }
+     }
