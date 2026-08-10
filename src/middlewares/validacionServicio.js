@@ -15,6 +15,10 @@ const reglasServicio=[
         if(!servicioExistente){
             return true
         }
+        //verificamos si estamos editando
+        if(req.params?.id && servicioExistente._id.toString() === req.params.id)
+            return true
+
         throw new Error("El servicio ya existe en la base de datos")
     })
     ,
@@ -50,7 +54,7 @@ const reglasServicio=[
 ];
 //para el post y el put
 export const validacionServicio=[
-    ...reglasServicio.map((regla)=> regla.notEmpty().withMessage("El campo es un dato obligatorio"))
+    ...reglasServicio.map((regla)=> regla.notEmpty().withMessage("El campo es un dato obligatorio")) , resultadoValidacion
 ]
 export const validacionPatchServicio=[
     ...reglasServicio.map((regla)=> regla.optional({values:"falsy"})), resultadoValidacion
