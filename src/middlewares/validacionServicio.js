@@ -1,5 +1,6 @@
 import { body, param } from "express-validator";
 import resultadoValidacion from "./resultadoValidacion.js";
+import Servicio from "../models/servicio.js";
 
 const reglasServicio=[
     body("nombreServicio")
@@ -8,6 +9,14 @@ const reglasServicio=[
     .withMessage("El nombre del servicio debe ser un string")
     .isLength({min:5, max:100})
     .withMessage("El nombre del servicio debe contener entre 5 y 10 caracteres")
+    
+    .custom(async (valor, { req })=>{
+        const servicioExistente = await Servicio.findOne({nombreServicio:valor})
+        if(!servicioExistente){
+            return true
+        }
+        throw new Error("El servicio ya existe en la base de datos")
+    })
     ,
     body("precio")
     
@@ -43,7 +52,7 @@ const reglasServicio=[
 export const validacionServicio=[
     ...reglasServicio.map((regla)=> regla.notEmpty().withMessage("El campo es un dato obligatorio"))
 ]
-export const validacionServicio=[
+export const validacionPatchServicio=[
     ...reglasServicio.map((regla)=> regla.optional({values:"falsy"})), resultadoValidacion
 ]
 export const validacionIDServicio =[
